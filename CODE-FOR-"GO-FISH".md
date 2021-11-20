@@ -20,11 +20,9 @@ deck_id = deck_info['deck_id']
 draw = requests.get(api + deck_id + draw_card + count).json()
 
 for card in draw['cards']:
-    value = card['___________________']
+    value = card['value']
     hand.append(value)
     
-print(hand)
-
     
 while(len(hand) > 0):
     
@@ -45,7 +43,7 @@ while(len(hand) > 0):
         draw = requests.get(api + deck_id + draw_card + '1').json()
 
         fish = draw['cards'][0]
-        value = fish['____________']
+        value = fish['value']
 
         if value in hand:
             hand.remove(value)
